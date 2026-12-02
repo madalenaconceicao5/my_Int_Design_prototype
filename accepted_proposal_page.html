@@ -14,12 +14,11 @@
 
         body, html {
             width: 100%;
-            height: 100dvh;
+            height: 100dvh; /* Adapta-se dinamicamente à altura real do ecrã no telemóvel */
             font-family: 'Inter', sans-serif;
             background: white;
             color: black;
-            overflow: hidden;
-            overscroll-behavior: none;
+            overflow: hidden; /* Impede scroll indesejado na página inteira */
         }
 
         .proposal-container {
@@ -27,11 +26,9 @@
             flex-direction: column;
             width: 100%;
             max-width: 410px;
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
+            height: 100dvh;
+            margin: 0 auto;
+            position: relative;
             background: white;
         }
 
@@ -43,7 +40,7 @@
             width: 100%;
             padding: 1rem 1.5rem;
             background-color: #ffffff;
-            flex-shrink: 0;
+            flex-shrink: 0; /* Impede que o header encolha */
             z-index: 100;
             border-bottom: 1px solid #EEEEEE;
         }
@@ -61,11 +58,10 @@
             height: 2rem;
         }
         
-        /* Conteúdo Principal Flexível */
+        /* Conteúdo Principal Flexível (Ocupa o espaço livre entre o header e o footer) */
         .content {
             flex: 1;
-            min-height: 0;
-            overflow-y: auto;
+            overflow-y: auto; /* O scroll acontece apenas aqui */
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
@@ -177,16 +173,16 @@
             line-height: 1.4;
         }
 
-        /* Footer Fixo no Fundo */
+        /* Footer Fixo no Fundo através do Flexbox */
         .footer {
             width: 100%;
             background: white;
-            padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom)) 1.5rem;
+            padding: 1rem 1.5rem;
             display: flex;
             justify-content: flex-end;
             align-items: center;
             box-shadow: 0 -0.2rem 0.5rem rgba(0,0,0,0.05);
-            flex-shrink: 0;
+            flex-shrink: 0; /* Impede que o footer encolha */
             z-index: 100;
         }
 
@@ -213,21 +209,17 @@
             color: #555555;
         }
 
-        /* ================= POP-UP CORRIGIDO ================= */
         .vote-popup-overlay {
             position: fixed;
             top: 0;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 410px; /* Restringe exatamente à largura da app */
-            background: rgba(0, 0, 0, 0.45); /* Fundo cinzento apenas dentro da app */
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
+            background: rgba(0, 0, 0, 0.3);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 999;
-            padding: 1.25rem;
         }
 
         .vote-popup-overlay.active {
@@ -235,17 +227,17 @@
         }
 
         .vote-popup-card {
-            width: 100%;
-            max-width: 330px;
+            width: 90%;
+            max-width: 360px;
             background: #ffffff;
-            border: 1.5px solid black;
-            border-radius: 0.75rem;
+            border: 1px solid black;
+            border-radius: 0.6rem;
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
             gap: 1.5rem;
             position: relative;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.15);
         }
 
         .vote-popup-header {
@@ -255,7 +247,7 @@
         }
 
         .vote-popup-title {
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             font-weight: 700;
             line-height: 1.2;
             color: black;
@@ -265,11 +257,10 @@
         .vote-popup-close {
             background: none;
             border: none;
-            font-size: 1.35rem;
-            font-weight: 400;
+            font-size: 1.2rem;
+            font-weight: 700;
             cursor: pointer;
             color: black;
-            line-height: 1;
         }
 
         .vote-popup-actions {
@@ -352,7 +343,6 @@
     </footer>
 </div>
 
-<!-- Pop-up centralizado dentro da área da aplicação -->
 <div class="vote-popup-overlay" id="votePopupOverlay">
     <div class="vote-popup-card">
         <div class="vote-popup-header">
