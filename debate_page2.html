@@ -31,7 +31,7 @@
             background: white;
         }
 
-        /* Header fixo no topo */
+        /* Header fixo no topo através do Flexbox */
         .header {
             display: flex;
             justify-content: space-between;
@@ -58,7 +58,7 @@
             height: 2rem;
         }
 
-        /* Conteúdo Principal Flexível (Ocupa o espaço livre entre header e footer) */
+        /* Conteúdo Principal Flexível (Ocupa o espaço livre entre o header e o footer) */
         .content {
             flex: 1;
             overflow-y: auto; /* Apenas esta zona faz scroll */
@@ -114,6 +114,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
+            flex-shrink: 0;
         }
 
         .message-header {
@@ -174,7 +175,7 @@
             min-height: 7.5rem;
         }
 
-        /* Footer Fixo no Fundo com o Botão PROPOSE */
+        /* Footer Fixo no Fundo com o Botão PROPOSE através do Flexbox */
         .footer-propose {
             width: 100%;
             background: white;
