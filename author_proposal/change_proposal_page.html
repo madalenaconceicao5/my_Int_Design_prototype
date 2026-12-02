@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Change Proposal</title>
     <style>
-        /* Reset e Configuração Global com DVG/Flexbox */
+        /* 1. CORRIGIDO: '*' em vez de '-' para aplicar o reset a tudo */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -14,22 +14,25 @@
 
         body, html {
             width: 100%;
-            height: 100dvh; /* Adapta-se dinamicamente à altura real do ecrã no telemóvel */
+            height: 100%;
             font-family: 'Inter', sans-serif;
             background: white;
             color: black;
-            overflow: hidden; /* Impede scroll indesejado na página inteira */
+            overflow: hidden;
+            overscroll-behavior: none; /* Evita o efeito "elástico" no iOS/Android */
         }
 
-        /* Contentor Principal */
+        /* 2. CORRIGIDO: 'position: fixed; inset: 0' prende o contentor exatamente aos 4 cantos visíveis do ecrã */
         .proposal-container {
             display: flex;
             flex-direction: column;
             width: 100%;
             max-width: 410px;
-            height: 100dvh;
-            margin: 0 auto;
-            position: relative;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
             background: white;
         }
         
@@ -60,9 +63,10 @@
             height: 2rem;
         }
         
-        /* Conteúdo Principal Flexível (Ocupa o espaço livre entre header e footer) */
+        /* 3. CORRIGIDO: 'min-height: 0' é essencial no Flexbox para que o scroll funcione sem empurrar o footer */
         .content {
             flex: 1;
+            min-height: 0; 
             overflow-y: auto; /* O scroll aplica-se apenas no formulário */
             padding: 1.5rem;
             display: flex;
@@ -129,7 +133,7 @@
             border-radius: 0.3rem;
             padding: 0.75rem;
             font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
+            font-size: 1rem; /* 16px evita o zoom automático no iPhone/Android */
             color: black;
             resize: none;
             outline: none;
@@ -140,20 +144,21 @@
         }
 
         .form-input.desc-input {
-            height: 20rem;
+            height: 16rem;
         }
 
-        /* Footer Fixo no Fundo através do Flexbox */
+        /* 4. CORRIGIDO: 'env(safe-area-inset-bottom)' protege os botões da barra inferior dos telemóveis modernos */
         .footer {
             width: 100%;
             background: white;
-            padding: 1rem 1.5rem;
+            padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom)) 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 -0.2rem 0.5rem rgba(0,0,0,0.05);
-            flex-shrink: 0; /* Impede que o header encolha */
+            flex-shrink: 0; /* Impede que o footer encolha */
             z-index: 100;
+            gap: 0.5rem;
         }
 
         /* Grupo de Toggle (Anonymous / Public) */
@@ -169,8 +174,8 @@
         .toggle-btn {
             background: #78C056;
             border: none;
-            padding: 0.3rem 0.6rem;
-            font-size: 0.85rem;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.8rem;
             border-radius: 0.2rem;
             cursor: pointer;
             color: black;
@@ -189,9 +194,9 @@
             border: 2px solid #78C056;
             color: black;
             font-family: 'Inter', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            padding: 0.4rem 1rem;
+            padding: 0.4rem 0.9rem;
             border-radius: 0.3rem;
             cursor: pointer;
             transition: filter 0.15s ease, transform 0.1s ease;
