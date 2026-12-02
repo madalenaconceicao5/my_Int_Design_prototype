@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Debate Page</title>
     <style>
-        /* Reset e Layout Principal com Flexbox e 100dvh */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -14,24 +13,27 @@
 
         body, html {
             width: 100%;
-            height: 100dvh; /* Adapta-se dinamicamente à altura real do ecrã no telemóvel */
+            height: 100%;
             font-family: 'Inter', sans-serif;
             background: white;
-            overflow: hidden; /* Previne scroll duplo no body */
+            overflow: hidden;
+            overscroll-behavior: none;
         }
 
         .debate-container {
             display: flex;
             flex-direction: column;
             width: 100%;
-            max-width: 410px; /* Mantém a proporção de telemóvel */
-            height: 100dvh;
-            margin: 0 auto;
-            position: relative;
+            max-width: 410px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
             background: white;
         }
 
-        /* Header fixo no topo através do Flexbox */
+        /* Header Fixo */
         .header {
             display: flex;
             justify-content: space-between;
@@ -39,12 +41,11 @@
             width: 100%;
             padding: 1rem 1.5rem;
             background-color: #ffffff;
-            flex-shrink: 0; /* Impede que o header encolha */
+            flex-shrink: 0;
             z-index: 100;
             border-bottom: 1px solid #EEEEEE;
         }
 
-        /* Botões do header */
         .header-btn {
             background: none;
             border: none;
@@ -58,20 +59,19 @@
             height: 2rem;
         }
 
-        /* Conteúdo Principal Flexível (Ocupa o espaço livre entre o header e o footer) */
+        /* 
+          Área de Conteúdo Geral: 
+          - Fica estática entre o header e o footer.
+          - 'min-height: 0' é fundamental para que o flexbox deixe o filho (.messages-list) fazer scroll.
+        */
         .content {
             flex: 1;
-            overflow-y: auto; /* Apenas esta zona faz scroll */
+            min-height: 0;
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
             gap: 1rem;
-            scrollbar-width: none;
-        }
-
-        /* Remove a barra de scroll no Chrome, Safari e Edge */
-        .content::-webkit-scrollbar {
-            display: none;
+            overflow: hidden; /* Impede scroll na página toda */
         }
 
         .theme-title {
@@ -81,7 +81,6 @@
             flex-shrink: 0;
         }
 
-        /* Botão Most Liked Messages */
         .section-badge-btn {
             background: #78C056;
             color: black;
@@ -104,10 +103,23 @@
             transform: scale(0.98);
         }
 
+        /* 
+          LISTA DE MENSAGENS COM SCROLL:
+          - Apenas esta caixa é scrollável. O título e o botão acima ficam parados.
+        */
         .messages-list {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            scrollbar-width: none;
+            padding-bottom: 1rem; /* Margem extra no fundo para a última mensagem não colar */
+        }
+
+        .messages-list::-webkit-scrollbar {
+            display: none;
         }
 
         .message-card {
@@ -175,16 +187,16 @@
             min-height: 7.5rem;
         }
 
-        /* Footer Fixo no Fundo com o Botão PROPOSE através do Flexbox */
+        /* Footer Fixo */
         .footer-propose {
             width: 100%;
             background: white;
-            padding: 1rem 1.5rem;
+            padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom)) 1.5rem;
             display: flex;
             justify-content: center;
             align-items: center;
             box-shadow: 0 -0.2rem 0.5rem rgba(0,0,0,0.05);
-            flex-shrink: 0; /* Impede que o footer encolha */
+            flex-shrink: 0;
             z-index: 100;
         }
 
@@ -208,9 +220,9 @@
             transform: scale(0.98);
         }
 
-        /* ================= POP-UP (MODAL) ================= */
+        /* Pop-up (Modal) */
         .modal-overlay {
-            display: none; /* Escondido por defeito */
+            display: none;
             position: fixed;
             inset: 0;
             width: 100vw;
@@ -282,7 +294,7 @@
 <body>
 
 <div class="debate-container">
-     <!-- Top Navigation / Header -->
+    <!-- Header Fixo -->
     <header class="header">
         <button class="header-btn" type="button" aria-label="Back" onclick="history.back()">
             <img src="back.svg" alt="Back">
@@ -295,15 +307,15 @@
         </button>
     </header>   
 
-    <!-- Main Content (Scrollável) -->
+    <!-- Conteúdo Estático (com a lista scrollável no interior) -->
     <main class="content">
         <h1 class="theme-title">THEME NAME</h1>
         
-        <!-- Botão Most Liked Messages -->
+        <!-- Este botão fica fixo e não mexe -->
         <button type="button" class="section-badge-btn" id="openMostLikedBtn">MOST LIKED MESSAGES</button>
 
+        <!-- Apenas esta lista de mensagens tem scroll independente -->
         <div class="messages-list">
-            <!-- Message 1 (Anonymous) -->
             <article class="message-card">
                 <div class="message-header">
                     <div class="user-info">
@@ -318,7 +330,6 @@
                 <div class="message-body"></div>
             </article>
 
-            <!-- Message 2 -->
             <article class="message-card">
                 <div class="message-header">
                     <div class="user-info">
@@ -333,7 +344,6 @@
                 <div class="message-body"></div>
             </article>
 
-            <!-- Message 3 -->
             <article class="message-card">
                 <div class="message-header">
                     <div class="user-info">
@@ -348,7 +358,6 @@
                 <div class="message-body"></div>
             </article>
 
-            <!-- Message 4 -->
             <article class="message-card">
                 <div class="message-header">
                     <div class="user-info">
@@ -365,7 +374,7 @@
         </div>
     </main>
 
-    <!-- Footer Fixo com o Botão PROPOSE -->
+    <!-- Footer Fixo -->
     <footer class="footer-propose">
         <button type="button" class="propose-btn" onclick="window.location.href='create_proposal_page.html'">PROPOSE</button>
     </footer>
@@ -426,7 +435,6 @@
 </div>
 
 <script>
-    // Interatividade dos corações
     document.querySelectorAll('.heart').forEach(heart => {
         heart.addEventListener('click', function() {
             const likesContainer = this.previousElementSibling;
@@ -445,7 +453,6 @@
         });
     });
 
-    // Lógica para abrir e fechar o Pop-up
     const openModalBtn = document.getElementById('openMostLikedBtn');
     const closeModalBtn = document.getElementById('closeMostLikedBtn');
     const modal = document.getElementById('mostLikedModal');
