@@ -229,7 +229,7 @@
 <div class="proposal-container">
     <!-- Top Navigation / Header -->
     <header class="header">
-        <button class="header-btn" type="button" aria-label="Back" onclick="history.back()">
+        <button class="header-btn" type="button" aria-label="Back" onclick="window.location.href='../home_page.html'">
             <img src="../back.svg" alt="Back">
         </button>
         <button class="header-btn" type="button" aria-label="Logo">
@@ -288,10 +288,12 @@
 
     const changeProposalBtn = document.getElementById('changeProposalBtn');
     changeProposalBtn.addEventListener('click', function() {
-        window.location.href = 'change_proposal_page.html';
+        const urlParams = new URLSearchParams(window.location.search);
+        const proposalId = urlParams.get('id') || 1;
+        window.location.href = `change_proposal_page.html?id=${proposalId}`;
     });
 
-    window.addEventListener('DOMContentLoaded', async () => {
+   window.addEventListener('DOMContentLoaded', async () => {
         const titleEl = document.querySelector('.proposal-title');
         const descEl = document.querySelector('.description-box');
         const authorEl = document.getElementById('proposalAuthor');
@@ -300,20 +302,14 @@
         const supportsEl = document.getElementById('supportsCount');
         const supportsNeededEl = document.getElementById('supportsNeeded');
 
-        // 1. Verificar se existem dados alterados no localStorage
-        const updatedTitle = localStorage.getItem('proposal_title');
-        const updatedDesc = localStorage.getItem('proposal_desc');
-        const updatedAuthor = localStorage.getItem('proposal_author');
-        const updatedTopic = localStorage.getItem('proposal_topic');
-
-        if (updatedTitle) titleEl.textContent = updatedTitle;
-        if (updatedDesc) descEl.textContent = updatedDesc;
-        if (updatedAuthor) authorEl.textContent = updatedAuthor;
-        if (updatedTopic && topicEl) topicEl.textContent = updatedTopic;
-
-        // 2. Buscar ao JSON usando o ID do URL
         const urlParams = new URLSearchParams(window.location.search);
         const proposalId = urlParams.get('id') || 1;
+
+        // Verifica se existem alterações guardadas no localStorage para este ID específico
+        const updatedTitle = localStorage.getItem(`proposal_title_${proposalId}`);
+        const updatedDesc = localStorage.getItem(`proposal_description_${proposalId}`);
+        const updatedAuthor = localStorage.getItem(`proposal_author_${proposalId}`);
+        const updatedTopic = localStorage.getItem(`proposal_topic_${proposalId}`);
 
         try {
             const response = await fetch('../default_values.json');
@@ -324,15 +320,16 @@
             const found = allProposals.find(p => p.id == proposalId) || (hp.user ? hp.user[0] : null);
 
             if (found) {
-                if (!updatedTitle) titleEl.textContent = found.title;
-                if (!updatedDesc) descEl.textContent = found.big_description || found.small_description;
-                if (!updatedAuthor) authorEl.textContent = found.author || "Anonymous";
+                // Se houver dados no localStorage, usa-os; caso contrário, usa os do JSON
+                titleEl.textContent = updatedTitle || found.title;
+                descEl.textContent = updatedDesc || found.big_description || found.small_description;
+                authorEl.textContent = updatedAuthor || found.author || "Anonymous";
 
                 if (authorEntitiesEl) {
                     authorEntitiesEl.textContent = `Author: ${found.entities || 'AAC'}`;
                 }
-                if (topicEl && found.topic && !updatedTopic) {
-                    topicEl.textContent = found.topic;
+                if (topicEl) {
+                    topicEl.textContent = updatedTopic || found.topic || "Workshops and Skills";
                 }
                 if (supportsEl && found.supportes !== undefined) {
                     supportsEl.textContent = found.supportes;
@@ -343,9 +340,11 @@
             }
         } catch (err) {
             console.error("Erro ao carregar do JSON:", err);
-            if (topicEl && !topicEl.textContent.trim()) {
-                topicEl.textContent = "Workshops and Skills";
-            }
+            // Fallback se falhar o fetch mas houver dados guardados
+            if (updatedTitle) titleEl.textContent = updatedTitle;
+            if (updatedDesc) descEl.textContent = updatedDesc;
+            if (updatedAuthor) authorEl.textContent = updatedAuthor;
+            if (topicEl && updatedTopic) topicEl.textContent = updatedTopic;
         }
     });
 </script>

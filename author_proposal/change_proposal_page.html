@@ -152,7 +152,7 @@
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 -0.2rem 0.5rem rgba(0,0,0,0.05);
-            flex-shrink: 0; /* Impede que o footer encolha */
+            flex-shrink: 0; /* Impede que o header encolha */
             z-index: 100;
         }
 
@@ -260,9 +260,13 @@
         });
     });
 
+    // Recupera o ID do URL para carregar os valores atuais para os textareas
+    const urlParams = new URLSearchParams(window.location.search);
+    const proposalId = urlParams.get('id') || 1;
+
     window.addEventListener('DOMContentLoaded', () => {
-        const savedTitle = localStorage.getItem('proposal_title');
-        const savedDesc = localStorage.getItem('proposal_desc');
+        const savedTitle = localStorage.getItem(`proposal_title_${proposalId}`);
+        const savedDesc = localStorage.getItem(`proposal_description_${proposalId}`);
         
         if (savedTitle) document.getElementById('proposal-title').value = savedTitle;
         if (savedDesc) document.getElementById('proposal-desc').value = savedDesc;
@@ -274,16 +278,12 @@
         const descVal = document.getElementById('proposal-desc').value.trim();
         const authorVal = isAnonymous ? "Anonymous" : "Paulo Faria";
 
-        if (titleVal) localStorage.setItem('proposal_title', titleVal);
-        if (descVal) localStorage.setItem('proposal_desc', descVal);
-        localStorage.setItem('proposal_author', authorVal);
-        localStorage.setItem('proposal_topic', "Workshops and Skills");
+        if (titleVal) localStorage.setItem(`proposal_title_${proposalId}`, titleVal);
+        if (descVal) localStorage.setItem(`proposal_description_${proposalId}`, descVal);
+        localStorage.setItem(`proposal_author_${proposalId}`, authorVal);
+        localStorage.setItem(`proposal_topic_${proposalId}`, "Workshops and Skills");
 
-        // Recupera o ID do URL para redirecionar de volta para a página de autor correta
-        const urlParams = new URLSearchParams(window.location.search);
-        const proposalId = urlParams.get('id') || 1;
-
-        // Redireciona explicitamente para a página de autor com o respetivo ID
+        // Redireciona de volta para a página de autor com o respetivo ID
         window.location.href = `support_page_author.html?id=${proposalId}`;
     });
 </script>
